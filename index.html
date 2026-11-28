@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+  <title>Dispatch</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <style>
+    :root { color-scheme: light dark; --bg: #f4f1ea; --ink: #1d1b18; --accent: #1f5fa8; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #141311; --ink: #f3f0ea; --accent: #6fa8ec; } }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+                 font-family: -apple-system, system-ui, Roboto, sans-serif; }
+    iframe { display: block; border: 0; width: 100%; height: 100vh; height: 100dvh; }
+    .msg { padding: 32px 20px; font-size: 17px; line-height: 1.45; text-align: center; }
+    .msg a { color: var(--accent); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <!-- Only a frame around the Dispatch web app. No business data is stored here:
+       everything loads from Google after Google sign-in. -->
+  <script>
+    // Paste the Web app link from Apps Script (Deploy > Manage deployments). It ends in /exec.
+    var APP_URL = 'https://script.google.com/macros/s/AKfycbx_o41gigJh4OksUrw28jNAZ9MhahRC7-OPBZFzphPyZU9uvTswD8jfJpB93rDXgWTP/exec';
+
+    if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(APP_URL)) {
+      document.write('<div class="msg">The app link is not set yet.<br>Put the Apps Script <b>/exec</b> link in <b>index.html</b>.</div>');
+    } else {
+      document.write('<iframe id="app" title="Dispatch" src="' + APP_URL + '" allow="clipboard-write"></iframe>');
+    }
+  </script>
+</body>
+</html>
