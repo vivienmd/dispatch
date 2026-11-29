@@ -32,8 +32,28 @@
 
     if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(APP_URL)) {
       document.write('<div class="msg">The app link is not set yet.<br>Put the Apps Script <b>/exec</b> link in <b>index.html</b>.</div>');
+    } else if (isIOS()) {
+      // iPhone/iPad block Google's sign-in cookies inside a frame from another site
+      // (Safari "Prevent Cross-Site Tracking"), so Google answers "401. That's an error".
+      // Open the app as the whole page instead, where sign-in works normally.
+      if (navigator.standalone) {
+        // Opened from the Home Screen icon: go straight to the app.
+        document.write('<div class="msg">Opening Dispatch\u2026<br><br><a href="' + APP_URL + '">Tap here if it does not open</a></div>');
+        location.replace(APP_URL);
+      } else {
+        // In Safari: stay on this page so it can be added to the Home Screen first.
+        document.write('<div class="msg"><b>Dispatch</b><br><br>To install: tap the Share button ' +
+          '<span aria-hidden="true">\u2191</span>, then <b>Add to Home Screen</b>.<br><br>' +
+          '<a href="' + APP_URL + '">Open Dispatch now</a></div>');
+      }
     } else {
       document.write('<iframe id="app" title="Dispatch" src="' + APP_URL + '" allow="clipboard-write"></iframe>');
+    }
+
+    function isIOS() {
+      var ua = navigator.userAgent || '';
+      // iPadOS reports itself as a Mac, so also check for a touch screen.
+      return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     }
   </script>
 </body>
